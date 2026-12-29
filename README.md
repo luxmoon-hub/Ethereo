@@ -9,3 +9,11 @@ Versión móvil mejorada, con transiciones de navegación, animaciones sutiles e
 4. Selecciona `main` y `/ (root)`, y guarda.
 
 ÉTHER funciona como sitio estático. Los archivos de audio se almacenan localmente en el navegador, no se suben a GitHub. La lectura de metadatos usa una biblioteca externa y necesita internet.
+
+
+## App instalable
+Sube **todos** los archivos a la raíz del repositorio.
+- Android (Chrome): menú → Instalar aplicación.
+- iPhone (Safari): Compartir → Añadir a pantalla de inicio.
+
+Abre la página una vez con internet antes de usarla sin conexión.
