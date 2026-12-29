@@ -56,6 +56,54 @@ main{grid-column:2;max-width:1500px;width:100%;margin:auto;padding:34px clamp(22
 .trackart{overflow:hidden}
 .player .art,.bigart{position:relative;overflow:hidden}
 .art img,.bigart img,.trackart img{object-fit:cover}
+
+/* ÉTHER motion system — responsive polish */
+:root{scroll-behavior:smooth}body{overflow-x:hidden}main{min-width:0}
+#content{animation:contentArrive .48s cubic-bezier(.2,.75,.25,1) both}
+@keyframes contentArrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#content.view-enter{animation:contentArrive .48s cubic-bezier(.2,.75,.25,1) both}
+.hero{background-size:cover;animation:heroDrift 24s ease-in-out infinite alternate}
+@keyframes heroDrift{from{background-position:48% 48%}to{background-position:57% 53%}}
+.heroText>*{animation:riseIn .65s both}.heroText>*:nth-child(2){animation-delay:.08s}.heroText>*:nth-child(3){animation-delay:.16s}.heroText>*:nth-child(4){animation-delay:.23s}
+@keyframes riseIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.grid{align-items:start}.tile{animation:tileIn .5s both;transform-origin:50% 70%}
+.tile:nth-child(2){animation-delay:.045s}.tile:nth-child(3){animation-delay:.09s}.tile:nth-child(4){animation-delay:.135s}.tile:nth-child(5){animation-delay:.18s}.tile:nth-child(6){animation-delay:.225s}
+@keyframes tileIn{from{opacity:0;transform:translateY(15px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.cover{transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .4s,box-shadow .4s}.cover:before{animation:orbit 16s linear infinite}
+@keyframes orbit{to{transform:rotate(392deg)}}
+.tracklist tbody tr{transition:background .2s,transform .2s}.tracklist tbody tr:active{transform:scale(.995)}
+.btn,.mini,.heart,.mobileNav button{transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+.btn:active,.mini:active{transform:scale(.96)}.player{transition:background .3s,box-shadow .3s}
+.player .art{transition:transform .35s,box-shadow .35s}
+.controlrow button.play{width:38px;height:38px}.controlrow button.play:active{transform:scale(.9)}
+.progress input{cursor:pointer}.toast{border-radius:2px;box-shadow:0 8px 30px #0008;animation:toastIn .25s ease both}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.mobileNav{backdrop-filter:blur(18px);background:#111113ef;padding-bottom:env(safe-area-inset-bottom)}
+.mobileNav button{min-width:48px}.mobileNav button b{transition:transform .25s,color .25s}
+.mobileNav button.active{color:var(--ink)}.mobileNav button.active b{transform:translateY(-3px) scale(1.12)}
+@media(max-width:760px){
+ .shell{padding-bottom:154px}main{padding:18px 17px 28px}.top{align-items:center;margin-bottom:20px}
+ .eyebrow{font-size:8px;letter-spacing:2.4px}.topright{gap:7px}.search{width:min(43vw,220px);min-width:0;padding:11px 10px;font-size:11px}
+ .btn{padding:11px 12px}.hero{height:clamp(275px,54vh,365px);padding:23px 21px;margin-bottom:30px;background-position:55% center}
+ .hero h1{font-size:clamp(39px,10vw,58px);line-height:.98}.hero p{font-size:12px;max-width:310px}.hero .btn{margin-top:12px}
+ .sectionhead{margin:25px 0 15px;align-items:end;gap:16px}.sectionhead h2{font-size:27px}
+ .sectionhead small{max-width:42%;text-align:right;line-height:1.55}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+ .tile h3{font-size:12px;margin-top:8px}.tile p{font-size:10px}.tracklist th{padding:10px 6px}.tracklist td{padding:9px 6px}
+ .tracklist .songcell{min-width:0}.trackart{width:40px;height:40px;margin-right:8px}
+ .player{height:116px;bottom:calc(55px + env(safe-area-inset-bottom));padding:9px 13px;gap:5px;grid-template-columns:minmax(0,1fr) auto}
+ .now{gap:9px}.now .art{width:45px;height:45px}.nowinfo b{font-size:11px}.nowinfo span{font-size:10px}
+ .controlrow{gap:clamp(17px,5vw,27px)}.controlrow button{font-size:15px}.controlrow button.play{width:40px;height:40px}
+ .mobileNav{height:calc(55px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom)}
+ .mobileNav button{font-size:9px}.viewtitle{font-size:36px}.toolbar{gap:7px}.toolbar .btn{font-size:9px;padding:10px}
+}
+@media(max-width:390px){
+ main{padding-left:13px;padding-right:13px}.top{align-items:stretch;flex-direction:column;gap:12px}
+ .topright{justify-content:space-between}.search{width:calc(100% - 105px)}
+ .hero{height:300px;padding:19px}.hero h1{font-size:40px}.hero p{font-size:11px}
+ .sectionhead h2{font-size:25px}.player{padding-left:9px;padding-right:9px}.controlrow{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -165,6 +213,7 @@ else if(activeView==='playlists'){out=`<h1 class="viewtitle">Playlists</h1><p cl
 else if(activeView==='diary'){let total=tracks.reduce((a,t)=>a+(t.plays||0),0);let top=[...tracks].sort((a,b)=>(b.plays||0)-(a.plays||0)).slice(0,5);out=`<h1 class="viewtitle">Music diary</h1><p class="sub">A small record of what you've been listening to.</p><div class="grid"><div class="cover"><span>${tracks.length}</span></div><div class="cover"><span>${total}</span></div></div><div class="sectionhead"><h2>Library notes</h2></div><p class="sub">${tracks.length} saved tracks · ${total} play starts recorded in this browser.</p><div class="sectionhead"><h2>Most played</h2></div>${table(top)}`}
 else if(activeView==='settings'){out=`<h1 class="viewtitle">Settings</h1><p class="sub">A few details about your listening space.</p><div class="settingsrow">Local library <span>${tracks.length} tracks</span></div><div class="settingsrow">Storage <span>IndexedDB on this browser</span></div><div class="settingsrow">Audio support <span>Depends on browser codecs</span></div><div class="settingsrow">Library backup <button class="btn" id="exportMeta">EXPORT LIBRARY INFO</button></div><div class="settingsrow">Remove local library <button class="btn" id="clearLibrary">CLEAR LIBRARY</button></div><p class="sub" style="margin-top:22px">Audio files are stored locally in this browser. Clearing site data or using a different browser/device may remove access to this library. Exporting metadata does not export audio files.</p>`}
 c.innerHTML=out;
+c.classList.remove('view-enter');void c.offsetWidth;c.classList.add('view-enter');
 c.querySelectorAll('[data-id]').forEach(row=>row.onclick=e=>{if(e.target.closest('button'))return;let id=decodeURIComponent(row.dataset.id);playAt(tracks.findIndex(t=>t.id===id))});
 c.querySelectorAll('[data-play]').forEach(el=>el.onclick=()=>playAt(tracks.findIndex(t=>t.id===decodeURIComponent(el.dataset.play))));
 c.querySelectorAll('[data-fav]').forEach(b=>b.onclick=e=>{e.stopPropagation();let t=tracks.find(x=>x.id===decodeURIComponent(b.dataset.fav));t.favorite=!t.favorite;persist();render()});
